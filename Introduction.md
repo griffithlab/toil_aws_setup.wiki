@@ -1,1 +1,0 @@
-This wiki contains instructions for getting started with Toil on AWS. 
