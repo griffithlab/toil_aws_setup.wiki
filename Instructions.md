@@ -29,13 +29,13 @@ This tutorial is assuming the user already has an AWS set up. Also, it is only n
 **4.** You’ll also need to chmod your private key (good practice but also enforced by AWS):
 
     chmod 400 ~/.ssh/id_rsa2
-**5.** Also, you'll need to move your public key to a public directory. For this tutorial, we'll make a directory called keys.
 
-    mkdir keys
-    cp ~/.ssh/id_rsa.pub ~/keys
 **6.** Next, you’ll need to add the key to AWS via the browser. For example, on us-east-1, this address would accessible [here](https://us-east-1.console.aws.amazon.com/ec2/v2/home?region=us-east-1#KeyPairs:sort=keyName). For other regions, simply replace the region in the url.  
  
-**7.** Click the "Import Key Pair" button and add the `.pub` file from above.  
+**7.** Click the "Import Key Pair" button and add the `.pub` file from above. The easiest way to do this is to:  
+
+    cat ~/.ssh/id_rsa.pub 
+and paste the results in the text box that comes up when you click the "Import Key Pair" button.
 
 **8.** You'll next need an AWS access key. For those in the Griffith lab, this has already been done. For others,  
 >On the IAM Dashboard page, choose your account name in the navigation bar, and then choose My Security >Credentials.
