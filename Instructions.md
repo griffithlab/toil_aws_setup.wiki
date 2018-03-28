@@ -17,22 +17,22 @@ This tutorial assumes that the user has python 2.7 installed. This tutorial also
 This tutorial is assuming the user already has an AWS set up. Also, it is only needed once, but AWS requires that users “subscribe” to use the [Container Linux by CoreOS AMI](https://aws.amazon.com/marketplace/pp/B01H62FDJM/). You will encounter errors if this is not done.  
 **1.** Generate key pair for AWS:   
 
-    ssh-keygen -t toil_key 
+    ssh-keygen -t rsa
 **2.** This should prompt you to save your key. Save it in:
 
-    ~/.ssh/id_toil_key
+    ~/.ssh/id_rsa
 **3.** Now move this to where it can be seen as an authorized key:
 
-    cat ~/.ssh/id_toil_key.pub > ~/.ssh/authorized_keys
+    cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
     eval `ssh-agent -s`
     ssh-add
 **4.** You’ll also need to chmod your private key (good practice but also enforced by AWS):
 
-    chmod 400 id_toil_key
+    chmod 400 id_rsa
 **5.** Also, you'll need to move your public key to a public directory. For this tutorial, we'll make a directory called keys.
 
     mkdir keys
-    cp ~/.ssh/id_toil_key.pub ~/keys
+    cp ~/.ssh/id_rsa.pub ~/keys
 **6.** Next, you’ll need to add the key to AWS via the browser. For example, on us-east-1, this address would accessible [here](https://us-east-1.console.aws.amazon.com/ec2/v2/home?region=us-east-1#KeyPairs:sort=keyName). For other regions, simply replace the region in the url.  
  
 **7.** Click the "Import Key Pair" button and add the `.pub` file from above.  
