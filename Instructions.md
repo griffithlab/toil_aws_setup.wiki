@@ -9,7 +9,7 @@ This tutorial assumes that the user has python 2.7 installed. This tutorial also
     source activate toil_test
 **4.** Install toil to virtual environment:
 
-    pip install toil[cwl,aws]
+    pip install toil[all]
 ## Setting up AWS credentials
 This tutorial is assuming the user already has an AWS set up. Also, it is only needed once, but AWS requires that users “subscribe” to use the [Container Linux by CoreOS AMI](https://aws.amazon.com/marketplace/pp/B01H62FDJM/). You will encounter errors if this is not done.  
 **1.** Generate key pair for AWS:   
