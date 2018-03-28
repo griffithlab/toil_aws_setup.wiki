@@ -23,7 +23,7 @@ This tutorial is assuming the user already has an AWS set up. Also, it is only n
     ~/.ssh/id_rsa
 **3.** Now move this to where it can be seen as an authorized key:
 
-    cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
+    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
     eval `ssh-agent -s`
     ssh-add
 **4.** You’ll also need to chmod your private key (good practice but also enforced by AWS):
