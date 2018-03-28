@@ -28,7 +28,7 @@ This tutorial is assuming the user already has an AWS set up. Also, it is only n
     ssh-add
 **4.** You’ll also need to chmod your private key (good practice but also enforced by AWS):
 
-    chmod 400 id_rsa
+    chmod 400 ~/.ssh/id_rsa2
 **5.** Also, you'll need to move your public key to a public directory. For this tutorial, we'll make a directory called keys.
 
     mkdir keys
