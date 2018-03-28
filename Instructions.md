@@ -1,15 +1,12 @@
 ## Setting up your python environment and installing toil
-This tutorial assumes that the user has python 2.7 installed. This tutorial also uses virtualenv to create a python virtual env but anaconda should be able to work in its place as well.  
+This tutorial assumes that the user has python 2.7 installed. This tutorial also uses anaconda to create a python virtual envirnoment but virtualenv should be able to work in its place as well.  
   
-**1.** Install virtualenv by doing:  
+**1.** Create conda virtual environment:
 
-    pip install --upgrade virtualenv
-**2.** Create virtual environment:
+    conda create -n toil_test python=2.7
+**2.** Activate conda environment:
 
-    virtualenv ~/toil_env
-**3.** Activate virtual environment:
-
-    source ~/toil_env/bin/activate
+    source activate toil_test
 **4.** Install toil to virtual environment:
 
     pip install toil[cwl,aws]
