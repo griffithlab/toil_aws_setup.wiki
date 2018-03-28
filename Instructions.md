@@ -28,7 +28,7 @@ This tutorial is assuming the user already has an AWS set up. Also, it is only n
     ssh-add
 **4.** You’ll also need to chmod your private key (good practice but also enforced by AWS):
 
-    chmod 400 ~/.ssh/id_rsa2
+    chmod 400 ~/.ssh/id_rsa
 
 **6.** Next, you’ll need to add the key to AWS via the browser. For example, on us-east-1, this address would accessible [here](https://us-east-1.console.aws.amazon.com/ec2/v2/home?region=us-east-1#KeyPairs:sort=keyName). For other regions, simply replace the region in the url.  
  
