@@ -68,7 +68,7 @@ Paste in the following (with your actual “AWS Access Key ID” and “AWS Secr
 >aws_secret_access_key = ****************G0ys  
 
 ## Launching a Toil instance
-**1.** Now everything should be setup to launch a toil instance. To launch an instance with just a t2.medium leader node, the following command can be used. If not working in us-east-1, the `TOIL_AWS_AMI` parameter will have to be changed by finding the appropriate AMI id [here](https://coreos.com/os/docs/latest/booting-on-ec2.html).  
+**1.** Now everything should be setup to launch a toil instance. To launch an instance with just a t2.medium leader node, the following command can be used. If not working in aws region us-east-1, the `TOIL_AWS_AMI` parameter will have to be changed by finding the appropriate AMI id [here](https://coreos.com/os/docs/latest/booting-on-ec2.html).  
 
     TOIL_AWS_AMI=ami-3f061b45 TOIL_APPLIANCE_SELF=quay.io/ucsc_cgl/toil:latest toil launch-cluster my-cluster --leaderNodeType t2.medium --zone us-east-1a --keyPairName id_toil_key
 
