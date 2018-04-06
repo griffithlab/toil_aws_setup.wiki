@@ -67,8 +67,14 @@ Paste in the following (with your actual “AWS Access Key ID” and “AWS Secr
 ## Launching a Toil instance
 **1.** Now everything should be setup to launch a toil instance. To launch an instance with just a t2.medium leader node, the following command can be used. If not working in aws region us-east-1, the `TOIL_AWS_AMI` parameter will have to be changed by finding the appropriate AMI id [here](https://coreos.com/os/docs/latest/booting-on-ec2.html).  
 
-    TOIL_AWS_AMI=ami-3f061b45 TOIL_APPLIANCE_SELF=quay.io/ucsc_cgl/toil:latest toil launch-cluster my-cluster --leaderNodeType t2.medium --zone us-east-1a --keyPairName id_toil_key  
+    TOIL_AWS_AMI=ami-3f061b45 TOIL_APPLIANCE_SELF=quay.io/ucsc_cgl/toil:latest toil launch-cluster my-cluster --leaderNodeType t2.medium --zone us-east-1a --keyPairName id_rsa  
 
-Currently to shut down the cluster instance, one must go to the AWS console online and terminate it there, at least until permission issues are fixed.
+**2.** You can ssh into the leader node by using the following command.
 
-For more information on launching a cluster with worker nodes, please refer to the [toil documentation](http://toil.readthedocs.io/en/latest/running/cloud/cloud.html?highlight=cluster.)
+    toil ssh-cluster --zone us-east-1a my-cluster
+
+Exiting out of the instance just requires typing `exit`
+
+**3.** In order to shut down the cluster correctly, use the following command. This will terminate the instance, clean up any s3 buckets that were created, and delete the security group that was created for the cluster.
+
+    toil destroy-cluster --zone us-east-1a my-cluster
